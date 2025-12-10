@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirect Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            padding: 40px;
+            text-align: center;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .image-wrapper {
+            margin-bottom: 30px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Added video player styling */
+        .video-wrapper {
+            margin-bottom: 30px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .video-wrapper.active {
+            display: block;
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: #000;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #333;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .timer-section {
+            margin-top: 32px;
+            padding-top: 32px;
+            border-top: 1px solid #e5e5e5;
+        }
+
+        .timer-text {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 8px;
+        }
+
+        .timer {
+            font-size: 24px;
+            font-weight: 700;
+            color: #000;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timer.warning {
+            color: #ff6b6b;
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="image-wrapper">
+            <img src="2560x1440.204.webp" alt="Featured Content">
+        </div>
+
+        <!-- Updated video player element to use your custom video source -->
+        <div class="video-wrapper" id="videoWrapper">
+            <video controls>
+                <source src="video.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+
+       
+
+        <div class="button-group">
+            <a href="#" class="btn btn-primary" id="actionBtn">See now! (Short Video)</a>
+        </div>
+
+        <div class="timer-section">
+            <p class="timer-text">Redirecting in</p>
+            <div class="timer" id="timer">12</div>
+        </div>
+    </div>
+
+    <script>
+        let secondsLeft = 12;
+        const timerElement = document.getElementById('timer');
+        const actionBtn = document.getElementById('actionBtn');
+        const videoWrapper = document.getElementById('videoWrapper');
+        const videoElement = videoWrapper.querySelector('video');
+
+        // Update the timer every second
+        const timerInterval = setInterval(() => {
+            secondsLeft--;
+            timerElement.textContent = secondsLeft;
+
+            // Add warning color when 3 seconds or less
+            if (secondsLeft <= 3) {
+                timerElement.classList.add('warning');
+            }
+
+            // Redirect when timer reaches 0
+            if (secondsLeft <= 0) {
+                clearInterval(timerInterval);
+                window.location.href = 'https://youtube.com';
+            }
+        }, 1000);
+
+        actionBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            clearInterval(timerInterval);
+            
+            // Show video player
+            videoWrapper.classList.add('active');
+            
+            // Play the video
+            videoElement.play();
+        });
+    </script>
+</body>
+</html>
